@@ -20,10 +20,10 @@
 * GRADE or Newcastle-Ottawa assessment? 
 * Point estimate
 * Uncertainty/variability metrics (in increasing order of desirability)
-** None
-** Interval
-** Distribution specification: distribution and parameters
-** Empirical distribution
+  * None
+  * Interval
+  * Distribution specification: distribution and parameters
+  * Empirical distribution
 * Modellers’ relevance metric
 * Superseded tag
 * Unique identifier of successor data product
@@ -39,10 +39,10 @@
 * Unique ID of data analyst
 * Point estimate
 * Uncertainty/variability metrics (in increasing order of desirability)
-** None
-** Interval
-** Distribution specification: distribution and parameters
-** Empirical distribution
+  * None
+  * Interval
+  * Distribution specification: distribution and parameters
+  * Empirical distribution
 * Modellers’ relevance metric
 * Superseded tag
 * Unique identifier of successor data product
