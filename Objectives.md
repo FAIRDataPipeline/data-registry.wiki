@@ -1,0 +1,8 @@
+1. We need to identify and set up a system which will let everything be managed, version controlled, etc, etc.
+2. We will need to co-ordinate people to curate incoming data, generating version controlled data resources in formats required by the modellers.
+3. We will need to co-ordinate people to curate incoming data, generating version controlled data resources in formats required by the statisticians.
+4. We will need to co-ordinate people to curate papers and reports, so these are available for critical review.
+5. We will need to co-ordinate statisticians to analyse the data curated under point (3), producing version controlled statistical estimates of key variables relevant to the parameterisation of the models, to a prescribed standard.
+6. We will need to co-ordinate reviewers to scrape estimates of key variables relevant to the parameterisation of the models from the literature, to a prescribed standard.
+7. With the modellers, we will need to identify appropriate functional forms to map these version controlled statistical estimates to the parametric form required by the models, and incorporate these into the workflows.
+8. We need a transparent mechanism to either allow modellers to choose parameter values from a portfolio of version controlled values, or to integrate these into a single ensemble estimate (preferably taking account of the credibility and relevance of each source).
