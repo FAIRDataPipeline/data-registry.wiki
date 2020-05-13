@@ -1,1 +1,56 @@
-# Requirements
+## Data Specifications
+
+### Datasets
+* Unique identifier of dataset
+* Unique identifier of primary dataset
+* Unique identifier of curation script
+* Short description of dataset
+* Longer description of dataset, including specification of populations characteristics: spatial location, time, any other important characterisation features
+* Unique ID of curator
+* Modellers’ relevance metric
+* Superseded tag
+* Unique identifier of successor dataset
+
+### Literature-based data products
+* Unique identifier of data product
+* Unique identifier (DOI?) of source document
+* Short description of data product
+* Longer description of data product, including specification of populations characteristics: spatial location, time, any other important characterisation features
+* Unique ID of reviewer
+* GRADE or Newcastle-Ottawa assessment? 
+* Point estimate
+* Uncertainty/variability metrics (in increasing order of desirability)
+** None
+** Interval
+** Distribution specification: distribution and parameters
+** Empirical distribution
+* Modellers’ relevance metric
+* Superseded tag
+* Unique identifier of successor data product
+
+### Dataset-based data products
+* Unique identifier of data product
+* Unique identifier of dataset
+* Unique identifier of analysis script
+* Short description of data product
+* Longer description of dataset, (inherited from parent); specification of populations characteristics: spatial location, time, any other important characterisation features
+* Longer description of script used, (inherited from parent); specification of statistical analysis, and any critical assumptions 
+* Qualitative assessment of fit to the model
+* Unique ID of data analyst
+* Point estimate
+* Uncertainty/variability metrics (in increasing order of desirability)
+** None
+** Interval
+** Distribution specification: distribution and parameters
+** Empirical distribution
+* Modellers’ relevance metric
+* Superseded tag
+* Unique identifier of successor data product
+
+### Scripts
+* Unique identifier of script
+* Short description of script
+* Longer description of script used; specification of statistical analysis, and any critical assumptions 
+* Unique ID of author
+* Superseded tag
+* Unique identifier of successor script
