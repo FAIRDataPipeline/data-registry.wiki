@@ -5,10 +5,13 @@
 * Unique identifier of primary dataset
 * Unique identifier of curation script
 * Short description of dataset
-* Longer description of dataset, including specification of populations characteristics: spatial location, time, any other important characterisation features
+* Longer text description of dataset, including specification of population characteristics: spatial location, time, any other important characterisation features (survey, census; observational study, case control study, convenience sample)
 * Unique ID of curator
-* Modellers’ relevance metric
-* Superseded tag
+* Quality Metric
+* Generalizability Metric
+* Fitness for Purpose Assessment (Red/Amber/Green)
+* Longer textual assessment of fitness for purpose, summarising the pros and cons of the dataset
+* Status tag (Active/Superceded/Invalid)
 * Unique identifier of successor dataset
 
 ### Literature-based data products
@@ -24,8 +27,11 @@
   * Interval
   * Distribution specification: distribution and parameters
   * Empirical distribution
-* Modellers’ relevance metric
-* Superseded tag
+* Quality Metric
+* Generalizability Metric
+* Fitness for Purpose Assessment (Red/Amber/Green)
+* Longer textual assessment of fitness for purpose, summarising the pros and cons of the material
+* Status tag (Active/Superceded/Invalid)
 * Unique identifier of successor data product
 
 ### Dataset-based data products
@@ -43,8 +49,11 @@
   * Interval
   * Distribution specification: distribution and parameters
   * Empirical distribution
-* Modellers’ relevance metric
-* Superseded tag
+* Quality Metric (can be no better than metric for dataset)
+* Generalizability Metric (can be no better than metric for dataset)
+* Fitness for Purpose Assessment (Red/Amber/Green) (can be no better than assessment for data)
+* Longer textual assessment of fitness for purpose, summarising the pros and cons of the material
+* Status tag (Active/Superceded/Invalid)
 * Unique identifier of successor data product
 
 ### Scripts
