@@ -1,3 +1,11 @@
+## System Requirements
+
+1. Relational database storage of metadata related to datasets, parameters and scripts used in running models.
+1. Persistent and unique identifiers on all data objects.
+1. Storage of issues against data objects.
+1. Web and REST APIs to update and query storage metadata.
+1. Ability to run reports of data objects which can be used by codes to pull in data and report known issues with data objects. 
+
 ## Data Specifications
 
 The data being stored falls into the following categories:
@@ -65,11 +73,3 @@ The data being stored falls into the following categories:
 * Unique ID of author
 * Superseded tag
 * Unique identifier of successor script
-
-## System Requirements
-
-1. Relational database storage of metadata related to datasets, parameters and scripts used in running models.
-1. Persistent and unique identifiers on all data objects.
-1. Storage of issues against data objects.
-1. Web and REST APIs to update and query storage metadata.
-1. Ability to run reports of data objects which can be used by codes to pull in data and report known issues with data objects. 
