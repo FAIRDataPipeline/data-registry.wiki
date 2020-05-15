@@ -1,1 +1,1 @@
-Placeholder page for any notes on how to develop the system.
+A virtual machine has been created at STFC to host the database and run the web server.
