@@ -233,7 +233,7 @@ urlpatterns = [
     path('', include('dataregistry_app.urls')),
 ]
 ```
-After making these changes we need to restart gunicorn for the changes to take affect:
+After making these changes we need to restart gunicorn for the changes to take affect. As root run:
 ```
 systemctl restart gunicorn
 ```
@@ -293,7 +293,7 @@ urlpatterns = [
     path('', include('dataregistry_app.urls')),
 ]
 ```
-Now run `migrate` to update the database as necessary:
+Now run `migrate` to update the database as necessary (make sure you have the virtual environment activated):
 ```
 python manage.py migrate
 ```
@@ -302,10 +302,7 @@ Go to GitHub to register an OAuth app. This is explained in https://learndjango.
 * `Homepage URL`: I used https://test.scrc.uk/ for this
 * `Authorization callback URL`: I used https://test.scrc.uk/accounts/github/login/callback/ for this
 
-For testing this can be done within a normal user account. If you want to restrict access of the Django app to a specific GitHub organization you must register an OAuth app within that organization. Keep a copy of the `Client ID` and `Client Secret` as this will be needed.
-
-
-
+For testing this can be done within a normal user account. This will allow anyone with a GitHub account to access the Django app. If you want to restrict access of the Django app to a specific GitHub organization you must register an OAuth app within that organization (this must be done by an adminstrator of the organization). Keep a copy of the `Client ID` and `Client Secret` as this will be needed.
 
 Login to the Django admin site, e.g. at https://test.scrc.uk/admin/. Click `sites`, then click on `example.com` and change botht the `Domain name` and `Display name` to `test.scrc.uk`. Click `Save`. 
 
