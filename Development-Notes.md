@@ -134,7 +134,7 @@ Finally, at the end of the file `~/scrc/dataregistry/settings.py` add the follow
 ```
 STATIC_ROOT = os.path.join(BASE_DIR, 'static/')
 ```
-Run the following commands:
+Run the following commands (make sure you have the virtual environment activated):
 ```
 ~/scrc/manage.py makemigrations
 ~/scrc/manage.py migrate
