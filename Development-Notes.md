@@ -9,9 +9,57 @@ TODO: notes about why technologies we are using.
 We firstly create a basic Django app then add authentication using GitHub.
 
 ### Create a simple Django app
-This is based on https://www.digitalocean.com/community/tutorials/how-to-set-up-django-with-postgres-nginx-and-gunicorn-on-ubuntu-18-04.
+This is based on https://www.digitalocean.com/community/tutorials/how-to-set-up-django-with-postgres-nginx-and-gunicorn-on-ubuntu-18-04. Information on setting up nginx with SSL is based on https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-18-04.
 
-We assume that nginx has already been setup with SSL certificates from Let's Encrypt. See https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-18-04 for information on how to do this.
+Firstly install nginx and Certbot, which we will use for obtaining SSL certificates from Let's Encrypt:
+```
+apt update
+apt-get install nginx python-certbot-nginx
+```
+On some machines ports 80 and 443 are blocked by default by iptables. Run the following commmands to open these ports:
+```
+iptables -I INPUT 5 -i ens3 -p tcp --dport 443 -m state --state NEW,ESTABLISHED -j ACCEPT
+iptables -I INPUT 5 -i ens3 -p tcp --dport 80 -m state --state NEW,ESTABLISHED -j ACCEPT
+```
+Note that the network interface above (in this case `ens3`) may need to be adjusted as appropriate. Use `ifconfig` to determine the name of the network interface.
+
+Create a server block for your domain in `/etc/nginx/sites-available`, for example `/etc/nginx/sites-available/test.scrc.uk`. Example contents:
+```
+server {
+    server_name test.scrc.uk;
+
+    location = /favicon.ico { access_log off; log_not_found off; }
+    location /static/ {
+        root /home/ubuntu/scrc;
+    }
+
+    location / {
+        include proxy_params;
+        proxy_pass http://unix:/run/gunicorn.sock;
+    }
+}
+```
+In the above the server name has to be adjusted as appropriate and the path for the location of static files needs to be set. Here it is the path to the directory created in a later step.
+
+Create a symbolic link to enable this site in nginx:
+```
+ln -s /etc/nginx/sites-available/test.scrc.uk /etc/nginx/sites-enabled/
+```
+and start nginx:
+```
+systemctl start nginx
+```
+
+Obtain a certificate from Let's Encrypt, e.g.
+```
+certbot --nginx -d test.scrc.uk
+```
+where the DNS name will have to be adjusted as appropriate.
+
+Install PostgreSQL and some required dependencies:
+```
+apt install python3-pip python3-dev libpq-dev postgresql postgresql-contrib
+```
 
 Create a directory for storing the virtual environment and Djanjo project:
 ```
