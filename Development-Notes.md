@@ -28,6 +28,9 @@ Create a server block for your domain in `/etc/nginx/sites-available`, for examp
 server {
     server_name test.scrc.uk;
 
+    listen 80 default_server;
+    listen [::]:80 default_server;
+
     location = /favicon.ico { access_log off; log_not_found off; }
     location /static/ {
         root /home/ubuntu/scrc;
