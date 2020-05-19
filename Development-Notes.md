@@ -352,7 +352,7 @@ from django.views.generic import TemplateView
 class Home(TemplateView):
     template_name = 'home.html'
 ```
-Restart gunicorn by running:
+Restart gunicorn by running as root:
 ```
 systemctl restart gunicorn
 ```
