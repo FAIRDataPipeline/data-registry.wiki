@@ -16,7 +16,7 @@ Firstly install nginx and Certbot, which we will use for obtaining SSL certifica
 apt update
 apt-get install nginx python-certbot-nginx
 ```
-On some machines ports 80 and 443 are blocked by default by iptables. Run the following commmands to open these ports:
+On some machines ports 80 and 443 are blocked by default by iptables. Run the following commmands to open these ports if necessary:
 ```
 iptables -I INPUT 5 -i ens3 -p tcp --dport 443 -m state --state NEW,ESTABLISHED -j ACCEPT
 iptables -I INPUT 5 -i ens3 -p tcp --dport 80 -m state --state NEW,ESTABLISHED -j ACCEPT
