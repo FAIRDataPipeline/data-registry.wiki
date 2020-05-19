@@ -11,12 +11,12 @@ We firstly create a basic Django app then add authentication using GitHub.
 ### Create a simple Django app
 This is based on https://www.digitalocean.com/community/tutorials/how-to-set-up-django-with-postgres-nginx-and-gunicorn-on-ubuntu-18-04. Information on setting up nginx with SSL is based on https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-18-04.
 
-Firstly install nginx and Certbot, which we will use for obtaining SSL certificates from Let's Encrypt:
+Firstly install nginx and Certbot, which we will use for obtaining SSL certificates from Let's Encrypt. As root run:
 ```
 apt update
 apt-get install nginx python-certbot-nginx
 ```
-On some machines ports 80 and 443 are blocked by default by iptables. Run the following commmands to open these ports if necessary:
+On some machines ports 80 and 443 are blocked by default by iptables. Run the following commmands as root to open these ports if necessary:
 ```
 iptables -I INPUT 5 -i ens3 -p tcp --dport 443 -m state --state NEW,ESTABLISHED -j ACCEPT
 iptables -I INPUT 5 -i ens3 -p tcp --dport 80 -m state --state NEW,ESTABLISHED -j ACCEPT
@@ -63,6 +63,8 @@ Install PostgreSQL and some required dependencies:
 ```
 apt install python3-pip python3-dev libpq-dev postgresql postgresql-contrib
 ```
+
+Unless otherwise specified, all commands below should be run as a normal user and not as root.
 
 Create a directory for storing the virtual environment and Djanjo project:
 ```
@@ -147,7 +149,7 @@ You will be asked to enter a usernamd and password. Then run:
 ```
 This ensure all static content is placed in the directory we specifed in `~/scrc/dataregistry/settings.py` enabling nginx to handle them correctly.
 
-We now want to run gunicorn as a service. Create the file `/etc/systemd/system/gunicorn.socket` containing:
+We now want to run gunicorn as a service. As root, create the file `/etc/systemd/system/gunicorn.socket` containing:
 ```
 [Unit]
 Description=gunicorn socket
@@ -191,7 +193,7 @@ python manage.py startapp dataregistry_app
 ```
 This creates a directory containing a number of files:
 ```
-(dataregistry_env) ubuntu@instance-20200515-1124:~/scrc/dataregistry_app$ tree
+$ tree
 .
 ├── __init__.py
 ├── admin.py
