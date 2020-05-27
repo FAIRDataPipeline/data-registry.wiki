@@ -1,0 +1,1 @@
+A Jupyter notebook demonstrating the usage of the REST API can be found at https://colab.research.google.com/drive/1tCwORBlkga1oQVu8DKo0wDawqVk_pQE7?usp=sharing
