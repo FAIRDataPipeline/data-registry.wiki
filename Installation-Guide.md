@@ -1,5 +1,54 @@
 ## Setting up the database
 
+Firstly, connect to the database using psql:
+
+```
+$ sudo -u postgres psql
+psql (10.12 (Ubuntu 10.12-0ubuntu0.18.04.1))
+Type "help" for help.
+postgres=#
+```
+
+Create a database:
+
+```
+postgres=# CREATE DATABASE scrc;
+CREATE DATABASE
+```
+
+Create a user (replace `'password`` with the password for your user):
+
+```
+postgres=# CREATE USER scrc WITH PASSWORD 'password';
+CREATE ROLE
+```
+
+Give the user the required permissions and exit:
+
+```
+postgres=# ALTER ROLE scrc SET client_encoding TO 'utf8';
+ALTER ROLE
+postgres=# ALTER ROLE scrc SET default_transaction_isolation TO 'read committed';
+ALTER ROLE
+postgres=# ALTER ROLE scrc SET timezone TO 'UTC';
+ALTER ROLE
+postgres=# GRANT ALL PRIVILEGES ON DATABASE scrc TO scrc;
+GRANT
+postgres=# \q
+```
+
+Save the user password in a `.pgpass` file in the server user home. This should look something like (with `password` replaced by the database user password used above):
+
+```
+*:*:scrc:scrc:password
+```
+
+The `.pgpass` file must be only user-readable. The permissions on the file can be set by:
+
+```
+chmod 0600 ~/.pgpass
+```
+
 ## Installing the server
 
 To install the server you will need Python3 with the virtual environment python package.
