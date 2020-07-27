@@ -16,7 +16,7 @@ postgres=# CREATE DATABASE scrc;
 CREATE DATABASE
 ```
 
-Create a user (replace `'password`` with the password for your user):
+Create a user (replacing `password` with the password for your user):
 
 ```
 postgres=# CREATE USER scrc WITH PASSWORD 'password';
