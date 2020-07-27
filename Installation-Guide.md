@@ -61,6 +61,36 @@ python -m virtualenv venv
 pip3 install -r requirements.txt
 ```
 
+Update the `ALLOWED_HOSTS` parameter in the settings file `drams/settings.py` as necessary. This should contain localhost in addition to the external DNS name of the host, e.g.
+
+```
+ALLOWED_HOSTS = ['localhost', 'data.scrc.uk']
+```
+
+Setting up the server:
+
+```
+cd data-registry
+. venv/bin/activate
+python3 manage.py makemigrations custom_user
+python3 manage.py makemigrations data_management
+python3 manage.py migrate
+```
+
+Now create a superuser:
+
+```
+python3 manage.py createsuperuser --username admin
+```
+
+The data schema diagrams can be generated using:
+
+```
+python3 manage.py graph_models data_management --arrow-shape crow -X "BaseModel,DataObject,DataObjectVersion" -E -o schema.dot
+dot schema.dot -Tsvg -o static/images/schema.svg
+dot schema.dot -Tpng -o static/images/schema.png
+```
+
 ## Running the server with gunicorn and nginx
 
 ### Setting up the gunicorn service
