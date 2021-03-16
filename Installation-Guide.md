@@ -73,7 +73,7 @@ pip3 install -r requirements.txt
 Update the `ALLOWED_HOSTS` parameter in the settings file `drams/settings.py` as necessary. This should contain localhost in addition to the external DNS name of the host, e.g.
 
 ```
-ALLOWED_HOSTS = ['localhost', 'data.scrc.uk']
+ALLOWED_HOSTS = ['localhost', 'test.scrc.uk']
 ```
 
 Setting up the server:
