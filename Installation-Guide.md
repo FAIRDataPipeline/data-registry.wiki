@@ -56,7 +56,7 @@ chmod 0600 ~/.pgpass
 To install the server you will need Python3 with the virtual environment python package.
 
 ```
-git checkout git@github.com:ScottishCovidResponse/data-registry.git
+git clone git@github.com:ScottishCovidResponse/data-registry.git
 cd data-registry
 python -m virtualenv venv
 . venv/bin/activate
