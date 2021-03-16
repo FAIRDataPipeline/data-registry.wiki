@@ -1,4 +1,4 @@
-This document explains how to deploy a single node instance of the data registry. 
+This document explains how to deploy a single node instance of the data registry, suitable for testing or a proof-of-concept.
 
 ## Setting up the database
 
