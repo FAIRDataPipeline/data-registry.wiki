@@ -1,3 +1,5 @@
+This document explains how to deploy a single node instance of the data registry. 
+
 ## Setting up the database
 
 Firstly, connect to the database using psql:
