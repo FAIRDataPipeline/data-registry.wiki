@@ -154,7 +154,7 @@ Example contents:
 
 ```
 server {
-    server_name data.scrc.uk;
+    server_name test.scrc.uk;
 
     listen 80 default_server;
     listen [::]:80 default_server;
@@ -193,7 +193,7 @@ where the DNS name will have to be adjusted as appropriate. This will update the
 
 ```
 server {
-    server_name data.scrc.uk; # managed by Certbot
+    server_name test.scrc.uk; # managed by Certbot
 
     location = /favicon.ico { access_log off; log_not_found off; }
     location /static/ {
@@ -207,8 +207,8 @@ server {
 
     listen [::]:443 ssl ipv6only=on; # managed by Certbot
     listen 443 ssl; # managed by Certbot
-    ssl_certificate /etc/letsencrypt/live/data.scrc.uk/fullchain.pem; # managed by Certbot
-    ssl_certificate_key /etc/letsencrypt/live/data.scrc.uk/privkey.pem; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/test.scrc.uk/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/test.scrc.uk/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
     ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
 
