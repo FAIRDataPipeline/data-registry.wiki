@@ -174,7 +174,7 @@ server {
 Create a symbolic link to enable this site in nginx:
 
 ```
-ln -s /etc/nginx/sites-available/data.scrc.uk /etc/nginx/sites-enabled/
+ln -s /etc/nginx/sites-available/test.scrc.uk /etc/nginx/sites-enabled/
 ```
 
 and start nginx:
@@ -215,11 +215,11 @@ server {
 }
 
 server {
-    if ($host = data.scrc.uk) {
+    if ($host = test.scrc.uk) {
         return 301 https://$host$request_uri;
     } # managed by Certbot
 
-    server_name data.scrc.uk;
+    server_name test.scrc.uk;
 
     listen 80 ;
     listen [::]:80 ;
