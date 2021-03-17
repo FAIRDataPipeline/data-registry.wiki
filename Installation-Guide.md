@@ -1,4 +1,4 @@
-This document explains how to deploy a single node instance of the data registry on Ubuntu suitable for test purposes.
+This document explains how to deploy a single node instance of the data registry on Ubuntu suitable for test purposes. Depending on the level of service availability required this of course may not be the right approach.
 
 ## Installing the database
 
