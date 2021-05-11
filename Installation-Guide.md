@@ -76,6 +76,12 @@ Update the `ALLOWED_HOSTS` parameter in the settings file `drams/settings.py` as
 ALLOWED_HOSTS = ['localhost', 'test.scrc.uk']
 ```
 
+By default Django is configured to open a file `/home/ubuntu/secret_key.txt` containing a secret key. A secret key can be created by running the following Python code:
+```
+from django.core.management.utils import get_random_secret_key
+get_random_secret_key()
+```
+
 Setting up the server:
 
 ```
