@@ -1,6 +1,6 @@
 This document explains how to deploy a single node instance of the data registry on Ubuntu suitable for test purposes. Depending on the level of service availability required this of course may not be the right approach.
 
-To run a local registry please see here: https://fairdatapipeline.github.io/docs/local_registry/
+To run a local registry please do not use this document, see here instead: https://fairdatapipeline.github.io/docs/local_registry/
 
 ## Installing the database
 
